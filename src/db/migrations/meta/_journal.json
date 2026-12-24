@@ -8,6 +8,13 @@
       "when": 1797533003945,
       "tag": "0000_military_wrecking_crew",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797534363714,
+      "tag": "0001_sweet_secret_warriors",
+      "breakpoints": true
     }
   ]
 }
