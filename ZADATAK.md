@@ -11,7 +11,7 @@ Vaš zadatak je da aplikaciji dodate **proizvode**.
 ## Projekat
 
 - Sve komande se pokreću iz root direktorijuma projekta.
-- Mesta za dopunu su u fajlovima označena komentarom `ZAHTEV n`. Kod se samo dopisuje ispod tih komentara.
+- Mesta za dopunu su u fajlovima označena komentarom `ZAHTEV n`. Novi fajlovi se prave na putanjama navedenim u zahtevima.
 - Imena (projekat, image, kontejneri, mreža, volumen, baza) su već zadata u fajlovima i ne menjaju se.
 - Korisnik, lozinka i ime baze su u `env/database.env`, a adresa baze i adresa servera (`API_URL`) u `env/web.env`.
 
@@ -36,7 +36,7 @@ Dopuniti `compose.yaml` na mestima označenim komentarima.
 
 ### Zahtev 3 – Šema i migracija (5 poena)
 
-U `src/db/schema.ts` dopuniti tabelu `products`. Svaki proizvod pripada jednoj kategoriji.
+U `src/db/schema.ts` dodati tabelu `products`. Svaki proizvod pripada jednoj kategoriji.
 
 | Polje u kodu | Kolona u bazi | Tip i pravila |
 |---|---|---|
@@ -51,13 +51,13 @@ Za novu tabelu generisati i primeniti migraciju. Migracija se pokreće **u konte
 
 ### Zahtev 4 – Ruta na backend-u i frontend-u (5 poena)
 
-**Backend** – dopuniti rutu `GET /api/products` (`src/app/api/products/route.ts`), koja vraća sve proizvode kao JSON niz, sortiran po nazivu. Svaki element ima polja `id`, `name`, `price`, `inStock` i `category`, gde je `category` **ime** kategorije (a ne njen id).
+**Backend** – napraviti rutu `GET /api/products` (`src/app/api/products/route.ts`), koja vraća sve proizvode kao JSON niz, sortiran po nazivu. Svaki element ima polja `id`, `name`, `price`, `inStock` i `category`, gde je `category` **ime** kategorije (a ne njen id).
 
 **Frontend** – stranica `/proizvodi` (`src/app/proizvodi/page.tsx`) učitava proizvode sa ove rute i prikazuje ih. Adresa servera se uzima iz promenljive `API_URL`, a podaci se ne keširaju.
 
 ### Zahtev 5 – Komponenta i props (5 poena)
 
-Dopuniti komponentu `ProductCard` (`src/components/ProductCard.tsx`) koja prima props `name`, `price` i `category`. Komponenta prikazuje naziv proizvoda, ime kategorije i cenu u obliku `<cena> RSD` (npr. `2500 RSD`).
+Napraviti komponentu `ProductCard` (`src/components/ProductCard.tsx`) koja prima props `name`, `price` i `category`. Komponenta prikazuje naziv proizvoda, ime kategorije i cenu u obliku `<cena> RSD` (npr. `2500 RSD`).
 
 Stranica `/proizvodi` prikazuje svaki proizvod ovom komponentom.
 

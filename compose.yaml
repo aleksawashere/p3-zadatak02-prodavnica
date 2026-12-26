@@ -15,7 +15,6 @@ services:
       - .:/app
       - /app/node_modules
       - /app/.next
-    # ZAHTEV 2: web se pokreće tek kada je baza zdrava
     depends_on:
       database:
         condition: service_healthy
@@ -27,7 +26,6 @@ services:
       - ./env/database.env
     networks:
       - prodavnica-mreza
-    # ZAHTEV 2: imenovani volumen za podatke i healthcheck
     volumes:
       - prodavnica-pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -41,6 +39,5 @@ networks:
     name: prodavnica-mreza
     driver: bridge
 
-# ZAHTEV 2: deklaracija volumena
 volumes:
   prodavnica-pgdata:
