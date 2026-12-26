@@ -329,6 +329,7 @@ s += 0.15 if any('CREATE TABLE "products"' in read(f) for f in glob.glob("src/db
 cols = db_columns(DB, DBNAME, "products")
 s += 0.25 if {"id", "name", "price", "in_stock", "category_id", "created_at"} <= cols else 0
 s += 0.15 if db_fk(DB, DBNAME, "products", "categories") else 0
+if "category_id" not in cols: s = 0.0
 setp(3, s, "tabela products (id, name 150, price, in_stock true, category_id → categories, created_at), migracija, tabela u bazi")
 
 # 4 – ruta i stranica (provera ubacuje dva proizvoda direktno u bazu)
@@ -351,7 +352,7 @@ setp(4, s, "GET /api/products (id, name, price, inStock, category – ime katego
 # 5 – komponenta
 s = 0.0
 comp = read("src/components/ProductCard.tsx")
-s += 0.2 if re.search(r"export\s+default\s+function\s+ProductCard", comp) else 0
+s += 0.2 if re.search(r"export\s+default\s+function\s+ProductCard", comp) and "props." in comp or re.search(r"\(\s*\{", comp) else 0
 s += 0.2 if all(re.search(rf"\b{p}\s*\??\s*:", comp) for p in ("name", "price", "category")) else 0
 page = read("src/app/proizvodi/page.tsx")
 s += 0.25 if re.search(r"import\s+ProductCard\s+from", page) and re.search(r"<ProductCard\b[^>]*(name=|\{\.\.\.)", page, re.S) else 0
