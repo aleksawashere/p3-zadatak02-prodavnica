@@ -7,9 +7,10 @@ export const categories = pgTable("categories", {
     createdAt: timestamp("created_at").defaultNow(),
 });
 
-// proizvodi – svaki proizvod pripada jednoj kategoriji
+// products: tabela za zahtev 3
 export const products = pgTable("products", {
     id: uuid().primaryKey().defaultRandom(),
+    // ZAHTEV 3: kolone name, price, inStock, categoryId i createdAt
     name: varchar({ length: 150 }).notNull(),
     price: integer().notNull(),
     inStock: boolean("in_stock").default(true).notNull(),
